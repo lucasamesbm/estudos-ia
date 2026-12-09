@@ -6,6 +6,10 @@ Diário público de 12 semanas de estudo em Inteligência Artificial: da base (N
 
 Cada pasta `semana-XX` tem os tópicos, os recursos, um roteiro dia a dia, a entrega, o autoteste, o diário de horas e o check-in.
 
+## Site
+
+Tudo isto também existe como site interativo, gerado a partir destes arquivos: painel "Hoje" com a sessão do dia, cronômetro de foco, checklists que salvam, autoteste, diário com soma de horas e check-in gerado automaticamente. Link: _GitHub Pages, depois do primeiro push_. Detalhes em [site/README.md](site/README.md).
+
 ## Como usar este repositório
 
 1. **Ao começar uma sessão:** abra o README da semana e siga a linha do dia no roteiro.
