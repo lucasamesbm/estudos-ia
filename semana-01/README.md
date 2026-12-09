@@ -23,20 +23,69 @@ Níveis: T = teoria, P = prática (1 reconhecer/usar com consulta · 2 explicar/
 - **Fazer:** repositório "100 numpy exercises" (rougier), os 20 primeiros.
 - **Extra:** *Pro Git*, caps. 1 a 3, ou GitHub Skills.
 
-## Roteiro dia a dia
+## Passo a passo diário
 
-| Dia | Sessão | O que fazer | Feito |
-| --- | --- | --- | --- |
-| Seg 14/12 | 19h–22h | Revisar a semana 0. Ler este roteiro. Git na prática: criar `semana-01/notebooks/`, fazer commit, criar uma branch, fazer merge. Ler os caps. 1 a 3 do Pro Git por cima. | [ ] |
-| Ter 15/12 | 8h–11h30 | NumPy: guia "absolute basics" + McKinney cap. 4, digitando todos os exemplos num notebook `01-numpy.ipynb`. Foco em shape, slicing e broadcasting. | [ ] |
-| Ter 15/12 | 19h–21h30 | 100 numpy exercises, do 1 ao 12. Medir um for contra a versão vetorizada com `%timeit`. | [ ] |
-| Qua 16/12 | 8h–11h30 | Pandas: McKinney cap. 5 (Series, DataFrame, loc/iloc, filtros) num notebook `02-pandas.ipynb`. | [ ] |
-| Qua 16/12 | 19h–21h30 | Kaggle Learn Pandas, lições 1 a 4. Escolher o dataset da EDA (ver `RECURSOS.md`). | [ ] |
-| Qui 17/12 | 8h–11h30 | McKinney cap. 7 (limpeza: nulos, duplicatas, tipos, strings, datas) e cap. 9 (gráficos). Kaggle Learn Pandas, lições 5 e 6. | [ ] |
-| Qui 17/12 | 19h–21h30 | Kaggle Data Visualization (o que der). Começar a EDA: carregar, limpar e escrever as 5 perguntas. 100 numpy exercises, do 13 ao 20. | [ ] |
-| Sex 18/12 | 8h–12h | Fechar a EDA: 5 gráficos, conclusões e README. Autoteste. Retrospectiva. Check-in. | [ ] |
+Cada sessão é uma lista para seguir de cima para baixo. Tipos de tarefa: `estudar` (ler ou assistir com anotações), `fazer` (exercício, pode consultar), `sozinho` (refazer sem consultar nada: é a prova de que aprendeu), `saber` (responder em voz alta, sem olhar) e `commit` (salvar no GitHub). Os minutos são uma estimativa: se estourar, siga a ordem de corte do `COMO-ESTUDAR.md`.
 
-Se sobrar tempo no fim de semana, termine o Kaggle Data Visualization. Se não sobrar, ele vira Extra e não atrasa nada.
+### Seg 14/12 · 19h–22h · Setup, Git e o repositório da semana
+- [ ] `estudar` 40 min · *Pro Git* cap. 1 (inteiro, rápido) e cap. 2, seções 2.1 a 2.5: init, add, commit, status, log, diff, .gitignore, remotos.
+- [ ] `fazer` 30 min · No `estudos-ia`: criar `semana-01/notebooks/`, um notebook vazio, `git add`, `git commit`, `git push`. Ver o commit no GitHub.
+- [ ] `estudar` 30 min · *Pro Git* cap. 3, seções 3.1 a 3.3: o que é uma branch, `switch -c`, merge.
+- [ ] `fazer` 30 min · Criar a branch `teste`, mudar o README, commit, voltar para a `main`, fazer merge, apagar a branch.
+- [ ] `sozinho` 20 min · Sem olhar nada: criar outra branch, um commit e o merge. Anotar onde travou.
+- [ ] `saber` 10 min · O que é a área de staging? Qual a diferença entre commit e push? Para que serve o `.gitignore`?
+- [ ] `fazer` 20 min · Ler o roteiro inteiro desta semana e anotar dúvidas.
+- [ ] `commit` · Diário da segunda preenchido.
+
+### Ter 15/12 · 8h–11h30 · NumPy: arrays, shape e vetorização
+- [ ] `estudar` 50 min · Guia "NumPy: the absolute basics for beginners", até "Indexing and slicing", digitando cada exemplo em `01-numpy.ipynb`.
+- [ ] `estudar` 50 min · Continuação do guia: operações básicas, broadcasting, agregações (`sum`, `mean`, `max` com `axis`), `reshape`.
+- [ ] `estudar` 50 min · McKinney cap. 4, partes de ndarray, indexação booleana, *fancy indexing* e funções universais.
+- [ ] `fazer` 30 min · Criar uma matriz 5x4 de números aleatórios e: média por coluna, máximo por linha, valores acima da média viram 0, normalizar cada coluna (z-score) com broadcasting.
+- [ ] `saber` 10 min · O que `axis=0` faz numa matriz? O que é broadcasting? Por que `arr[arr > 0]` funciona?
+- [ ] `commit` · Notebook enviado.
+
+### Ter 15/12 · 19h–21h30 · 100 numpy exercises (1 a 12)
+- [ ] `fazer` 80 min · Exercícios 1 a 12 do repositório "100 numpy exercises", cada um num notebook `02-numpy-exercicios.ipynb`. Tente 10 min antes de olhar a dica (`hint`).
+- [ ] `fazer` 30 min · Somar 1 milhão de números com um `for` e com `np.sum`, medindo os dois com `%timeit`. Escrever o resultado e o porquê num markdown.
+- [ ] `sozinho` 20 min · Refazer, sem consultar, a normalização por coluna da manhã.
+- [ ] `commit` · Exercícios enviados e diário da terça preenchido.
+
+### Qua 16/12 · 8h–11h30 · Pandas: Series, DataFrame, loc e iloc
+- [ ] `estudar` 60 min · McKinney cap. 5, partes de Series, DataFrame e índice, digitando em `03-pandas.ipynb`.
+- [ ] `estudar` 50 min · McKinney cap. 5, seleção com `loc`/`iloc`, filtros, ordenação, `describe`, `value_counts`.
+- [ ] `fazer` 50 min · Num CSV qualquer (por exemplo, o do Titanic): 5 filtros com `loc` (condições combinadas com `&` e `|`), 3 seleções com `iloc`, ordenar por 2 colunas.
+- [ ] `saber` 10 min · Diferença entre `loc` e `iloc`. Por que `df[df.idade > 30 and df.sexo == "F"]` dá erro?
+- [ ] `commit` · Notebook enviado.
+
+### Qua 16/12 · 19h–21h30 · Kaggle Learn Pandas e escolha do dataset
+- [ ] `fazer` 90 min · Kaggle Learn Pandas, lições 1 a 4 (criar, ler, indexar, resumir), com os exercícios de cada uma.
+- [ ] `fazer` 40 min · Escolher o dataset da EDA (ver `RECURSOS.md`). Critérios: tem datas, categorias e números, e você tem curiosidade sobre ele. Baixar e salvar fora do Git (`data/`).
+- [ ] `fazer` 10 min · Abrir com `read_csv` e rodar `info()`, `head()`, `describe()`.
+- [ ] `commit` · Diário da quarta preenchido.
+
+### Qui 17/12 · 8h–11h30 · Limpeza de dados e gráficos
+- [ ] `estudar` 60 min · McKinney cap. 7: nulos (`isna`, `dropna`, `fillna`), duplicatas, `astype`, `map`, strings com `.str`, datas com `pd.to_datetime`.
+- [ ] `estudar` 45 min · McKinney cap. 9: matplotlib (figura e eixos) e seaborn (`histplot`, `boxplot`, `scatterplot`, `heatmap`).
+- [ ] `fazer` 45 min · Kaggle Learn Pandas, lições 5 e 6 (groupby, tipos e nulos).
+- [ ] `fazer` 30 min · No seu dataset: tratar nulos, converter datas, criar a coluna `mes`. Rodar um `groupby(["mes", "categoria"])["valor"].mean()`.
+- [ ] `saber` 10 min · Quando usar histograma, boxplot, dispersão e mapa de correlação?
+- [ ] `commit` · Notebook de limpeza enviado.
+
+### Qui 17/12 · 19h–21h30 · EDA: as 5 perguntas
+- [ ] `fazer` 20 min · Escrever as 5 perguntas no README **antes** de fazer gráficos. Pelo menos 1 comparando grupos e 1 sobre o tempo.
+- [ ] `fazer` 80 min · Responder às 5 perguntas, cada uma com um gráfico (título, eixos com unidade) e uma frase de conclusão abaixo.
+- [ ] `fazer` 30 min · 100 numpy exercises, 13 a 20.
+- [ ] `commit` · EDA parcial enviada.
+
+### Sex 18/12 · 8h–12h · Entrega, autoteste e check-in
+- [ ] `fazer` 60 min · Revisar a EDA: gráficos legíveis, conclusões claras, Kernel → Restart & Run All sem erro.
+- [ ] `fazer` 45 min · README da entrega: fonte e licença dos dados, como baixar, as 5 perguntas e as respostas, um parágrafo em inglês.
+- [ ] `sozinho` 30 min · Autoteste da semana, sem consultar.
+- [ ] `fazer` 20 min · Retrospectiva e diário completos.
+- [ ] `fazer` 15 min · Check-in com o Claude.
+- [ ] `fazer` 30 min · Se sobrar tempo: Kaggle Learn Data Visualization (Extra).
+- [ ] `commit` · Markdown da semana preenchido e enviado.
 
 ## Entrega da semana
 

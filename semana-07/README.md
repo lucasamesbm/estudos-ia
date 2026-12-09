@@ -26,18 +26,63 @@
 - **Extra:** Roboflow Universe, datasets prontos e anotados.
 - **Extra:** *CNN Explainer* (poloclub.github.io/cnn-explainer), visualização interativa de convolução.
 
-## Roteiro dia a dia
+## Passo a passo diário
 
-| Dia | Sessão | O que fazer | Feito |
-| --- | --- | --- | --- |
-| Seg 25/01 | 19h–22h | Revisar a semana 6. Escolher o dataset do Projeto 2 (ver `PROJETOS.md`): baixar, olhar 50 imagens e as anotações, contar exemplos por classe. | [ ] |
-| Ter 26/01 | 8h–11h30 | Notas do CS231n sobre CNNs. Convolução 2D em NumPy + filtro de borda (Sobel) numa foto sua. | [ ] |
-| Ter 26/01 | 19h–21h30 | learnpytorch.io 03: CNN simples do zero no CIFAR-10 (GPU no Kaggle ou Colab). | [ ] |
-| Qua 27/01 | 8h–11h30 | fast.ai lição 1 + tutorial de transfer learning do PyTorch. ResNet pré-treinada no CIFAR-10 e comparação com a CNN do zero. | [ ] |
-| Qua 27/01 | 19h–21h30 | Projeto 2: repositório criado, split treino/val/teste fixo, baseline treinado (YOLO pequeno ou ResNet18 com config padrão). | [ ] |
-| Qui 28/01 | 8h–11h30 | IoU, NMS e mAP: implementar IoU em NumPy, ler a doc de val da Ultralytics. fast.ai lição 2 ou 3 por cima. | [ ] |
-| Qui 28/01 | 19h–21h30 | Projeto 2: 2 ou 3 experimentos (augmentation, tamanho do modelo, resolução). Métrica por classe e matriz de confusão. | [ ] |
-| Sex 29/01 | 8h–12h | Análise de 10 erros com imagem e explicação. README parte 1. Autoteste e check-in. | [ ] |
+Cada sessão é uma lista para seguir de cima para baixo. Tipos de tarefa: `estudar` (ler ou assistir com anotações), `fazer` (exercício, pode consultar), `sozinho` (refazer sem consultar nada: é a prova de que aprendeu), `saber` (responder em voz alta, sem olhar) e `commit` (salvar no GitHub). Os minutos são uma estimativa: se estourar, siga a ordem de corte do `COMO-ESTUDAR.md`.
+
+### Seg 25/01 · 19h–22h · Dataset do Projeto 2
+- [ ] `sozinho` 15 min · Autoteste da semana 6.
+- [ ] `fazer` 60 min · Escolher o dataset do Projeto 2 (ver `PROJETOS.md`). Conferir a licença e baixar no formato YOLO ou de pastas por classe.
+- [ ] `fazer` 60 min · Olhar 50 imagens e as anotações. Contar exemplos por classe e anotar problemas (classe rara, anotação errada, imagens repetidas).
+- [ ] `fazer` 30 min · Testar a GPU no Kaggle Notebooks (telefone verificado) ou no Colab.
+- [ ] `commit` · Diário com a escolha e o porquê.
+
+### Ter 26/01 · 8h–11h30 · Convolução
+- [ ] `estudar` 70 min · Notas do CS231n sobre redes convolucionais: camada convolucional, stride, padding, pooling, contagem de parâmetros.
+- [ ] `estudar` 20 min · *CNN Explainer*: seguir uma imagem pela rede.
+- [ ] `fazer` 80 min · Convolução 2D em NumPy (laços sobre a imagem) + filtro de borda Sobel numa foto sua em escala de cinza. Mostrar antes e depois.
+- [ ] `fazer` 20 min · Carregar uma imagem com OpenCV e com PIL e mostrar a diferença BGR vs RGB e HWC vs CHW.
+- [ ] `saber` 10 min · Por que uma CNN tem menos parâmetros que uma MLP na mesma imagem?
+- [ ] `commit` · Notebook enviado.
+
+### Ter 26/01 · 19h–21h30 · CNN do zero no CIFAR-10
+- [ ] `fazer` 120 min · learnpytorch.io 03: CNN pequena (estilo TinyVGG) no CIFAR-10 na GPU. Anotar a acurácia de validação.
+- [ ] `fazer` 20 min · Mostrar 9 previsões erradas com a classe certa e a prevista.
+- [ ] `commit` · Diário.
+
+### Qua 27/01 · 8h–11h30 · Transfer learning
+- [ ] `estudar` 60 min · fast.ai lição 1 (assistir) e tutorial "Transfer Learning for Computer Vision" do PyTorch.
+- [ ] `fazer` 90 min · ResNet18 pré-treinada no CIFAR-10: primeiro só a cabeça (backbone congelado), depois fine-tuning do modelo todo com learning rate menor.
+- [ ] `fazer` 20 min · Tabela: CNN do zero vs ResNet congelada vs fine-tuning.
+- [ ] `saber` 10 min · Por que transfer learning funciona com poucos dados?
+- [ ] `commit` · Notebook enviado.
+
+### Qua 27/01 · 19h–21h30 · Projeto 2: baseline
+- [ ] `fazer` 30 min · Repositório do Projeto 2 criado; split treino/val/teste fixo e documentado (atenção a imagens quase iguais em splits diferentes).
+- [ ] `fazer` 90 min · Baseline: YOLO pequeno com configuração padrão (detecção) ou ResNet18 com fine-tuning (classificação). Rodar na GPU.
+- [ ] `fazer` 20 min · Anotar a métrica do baseline no README.
+- [ ] `commit` · Projeto 2 enviado.
+
+### Qui 28/01 · 8h–11h30 · Detecção e métricas
+- [ ] `estudar` 50 min · IoU, NMS, anchors e como o YOLO prevê caixas. Documentação da Ultralytics: modos train, val e predict.
+- [ ] `fazer` 50 min · Função `iou(box_a, box_b)` em NumPy com 3 testes (iguais, sem sobreposição, parcial).
+- [ ] `estudar` 40 min · Precisão, recall e mAP@0.5 e @0.5:0.95: o que cada um mede.
+- [ ] `estudar` 40 min · fast.ai lição 2 por cima (data augmentation e limpeza de dados).
+- [ ] `saber` 10 min · O que significa mAP@0.5 alto e mAP@0.5:0.95 baixo?
+- [ ] `commit` · Notebook enviado.
+
+### Qui 28/01 · 19h–21h30 · Projeto 2: experimentos
+- [ ] `fazer` 100 min · 2 ou 3 experimentos, mudando uma coisa por vez: augmentation, tamanho do modelo, resolução da imagem, épocas.
+- [ ] `fazer` 30 min · Métrica por classe e matriz de confusão do melhor modelo.
+- [ ] `commit` · Tabela de experimentos no README.
+
+### Sex 29/01 · 8h–12h · Análise de erros e fechamento
+- [ ] `fazer` 90 min · Separar 10 erros: imagem, o que o modelo previu, o tipo de erro (falso positivo, classe confundida, objeto pequeno, anotação errada) e uma hipótese.
+- [ ] `fazer` 30 min · Subir os pesos do melhor modelo para o Hugging Face Hub ou numa release do GitHub (fora do Git).
+- [ ] `fazer` 30 min · README parte 1 do Projeto 2.
+- [ ] `sozinho` 30 min · Autoteste sem consultar.
+- [ ] `fazer` 30 min · Retrospectiva, diário, check-in.
+- [ ] `commit` · Markdown da semana enviado.
 
 ## Entrega da semana
 

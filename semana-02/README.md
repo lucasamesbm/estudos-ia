@@ -24,16 +24,52 @@
 - **Extra:** *Mathematics for Machine Learning* (Deisenroth, Faisal e Ong), PDF gratuito, cap. 2.
 - **Extra:** *Seeing Theory* (seeing-theory.brown.edu), visualizações interativas de probabilidade. Ótimo para Bayes.
 
-## Roteiro dia a dia
+## Passo a passo diário
 
-| Dia | Sessão | O que fazer | Feito |
-| --- | --- | --- | --- |
-| Seg 21/12 | 19h–22h | Revisar a semana 1 (refazer o autoteste). 3Blue1Brown caps. 1 a 4. Para cada vídeo, 3 linhas de resumo + o exemplo em NumPy no notebook `01-algebra.ipynb`. | [ ] |
-| Ter 22/12 | 8h–11h30 | 3Blue1Brown caps. 5 a 9. Produto escalar, norma e multiplicação 2x2 à mão no papel, depois conferir em NumPy. | [ ] |
-| Ter 22/12 | 19h–21h30 | Similaridade de cosseno do zero: transformar 5 frases em vetores de contagem de palavras e montar a matriz de similaridade. | [ ] |
-| Qua 23/12 | 8h–11h30 | StatQuest (estatística descritiva, normal, p-valor) + Khan Academy. Estatística descritiva do dataset da semana 1. | [ ] |
-| Qua 23/12 | 19h–21h30 | Bayes: resolver o teste médico no papel, depois simular com 1 milhão de pessoas em NumPy e comparar os dois resultados. | [ ] |
-| Qui 24/12 | 8h–10h | Fechar o notebook e o README. Autoteste e check-in curto. | [ ] |
+Cada sessão é uma lista para seguir de cima para baixo. Tipos de tarefa: `estudar` (ler ou assistir com anotações), `fazer` (exercício, pode consultar), `sozinho` (refazer sem consultar nada: é a prova de que aprendeu), `saber` (responder em voz alta, sem olhar) e `commit` (salvar no GitHub). Os minutos são uma estimativa: se estourar, siga a ordem de corte do `COMO-ESTUDAR.md`.
+
+### Seg 21/12 · 19h–22h · Revisão e vetores
+- [ ] `sozinho` 20 min · Refazer o autoteste da semana 1 sem olhar. Errou alguma? Revisar só esse tópico.
+- [ ] `estudar` 60 min · 3Blue1Brown *Essence of Linear Algebra*, caps. 1 a 4 (vetores, combinações lineares, transformações, multiplicação de matrizes). Pausar e desenhar no papel.
+- [ ] `fazer` 60 min · Em `01-algebra.ipynb`, para cada vídeo: 3 linhas de resumo + o exemplo em NumPy (somar vetores, escalar, aplicar uma matriz 2x2 a um vetor e plotar antes e depois).
+- [ ] `saber` 10 min · O que uma matriz faz com um vetor? Por que a ordem importa em A @ B?
+- [ ] `commit` · Notebook e diário.
+
+### Ter 22/12 · 8h–11h30 · Produto escalar, norma e o resto da série
+- [ ] `estudar` 70 min · 3Blue1Brown caps. 5 a 9 (determinante, inversa, posto, matrizes não quadradas, produto escalar).
+- [ ] `fazer` 40 min · No papel: produto escalar de [1,2,3]·[4,5,6], norma de [3,4], multiplicação de duas matrizes 2x2. Depois conferir com `np.dot`, `np.linalg.norm` e `@`.
+- [ ] `fazer` 40 min · Escrever a função `cosseno(a, b)` do zero e testar com vetores iguais, opostos e perpendiculares.
+- [ ] `fazer` 30 min · Prever no papel o shape de 5 multiplicações, como (3x4)@(4x2), e conferir no NumPy.
+- [ ] `saber` 10 min · O que o produto escalar diz sobre dois vetores? Quando o cosseno é 0, 1 e -1?
+- [ ] `commit` · Notebook enviado.
+
+### Ter 22/12 · 19h–21h30 · Similaridade de cosseno entre frases
+- [ ] `fazer` 60 min · Escolher 6 frases (2 sobre futebol, 2 sobre comida, 2 sobre programação). Montar o vocabulário e transformar cada frase num vetor de contagem de palavras, só com Python e NumPy.
+- [ ] `fazer` 40 min · Matriz 6x6 de similaridade com a sua `cosseno`. Plotar com `sns.heatmap`. As frases do mesmo tema ficaram parecidas?
+- [ ] `fazer` 20 min · Conferir com `CountVectorizer` e `cosine_similarity` do scikit-learn.
+- [ ] `saber` 10 min · Por que "o cachorro mordeu o homem" e "o homem mordeu o cachorro" dão similaridade 1 aqui? (Isso volta na semana 9.)
+- [ ] `commit` · Diário da terça.
+
+### Qua 23/12 · 8h–11h30 · Estatística descritiva e distribuições
+- [ ] `estudar` 60 min · StatQuest: histogramas, média/variância/desvio padrão, distribuição normal, quantis e percentis.
+- [ ] `estudar` 40 min · Khan Academy (em português): medidas de tendência central e de dispersão, com os exercícios.
+- [ ] `fazer` 50 min · No dataset da semana 1: média, mediana, desvio padrão, percentis 25/50/75 e correlação entre as colunas numéricas. Comentar onde média e mediana divergem e por quê.
+- [ ] `fazer` 20 min · Gerar 10.000 números de uma normal, uma uniforme e uma binomial com NumPy e plotar os histogramas. Calcular o z-score de um valor.
+- [ ] `saber` 10 min · Por que a mediana é melhor que a média para salários? O que é z-score?
+- [ ] `commit` · Notebook enviado.
+
+### Qua 23/12 · 19h–21h30 · Bayes no papel e em simulação
+- [ ] `estudar` 30 min · StatQuest ou Khan Academy: probabilidade condicional e teorema de Bayes. Opcional: *Seeing Theory*, capítulo de Bayes.
+- [ ] `fazer` 30 min · No papel, por frequência: de 10.000 pessoas, 1% doentes, teste com 99% de acerto. Quantos positivos? Quantos desses estão doentes?
+- [ ] `fazer` 50 min · Simular com NumPy: 1 milhão de pessoas, sortear quem está doente, sortear o resultado do teste, calcular P(doente | positivo). Comparar com a conta do papel.
+- [ ] `fazer` 30 min · Mudar a prevalência para 10% e 0,1% e anotar como a resposta muda.
+- [ ] `commit` · Diário da quarta.
+
+### Qui 24/12 · 8h–10h · Fechar a semana
+- [ ] `fazer` 40 min · Organizar o notebook "matemática para ML": cosseno, estatística descritiva e Bayes, cada parte com uma explicação sua.
+- [ ] `sozinho` 30 min · Autoteste sem consultar.
+- [ ] `fazer` 30 min · README, retrospectiva, check-in curto.
+- [ ] `commit` · Markdown da semana preenchido e enviado. Bom Natal.
 
 ## Entrega da semana
 

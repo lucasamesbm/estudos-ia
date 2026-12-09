@@ -37,7 +37,7 @@ Conseguir uma vaga júnior remota de AI Engineer aplicado (base de ML, com foco 
 | 11 | 22/02/2027 | Avaliação e MLOps |
 | 12 | 01/03/2027 | Consolidação e preparação (ritmo menor, aulas começando) |
 
-Os detalhes de cada semana (tópicos com níveis, recursos, roteiro dia a dia, entrega com critérios de pronto, dicas, autoteste, diário e check-in) estão no `README.md` de cada pasta `semana-XX`. A `semana-00` é a preparação (09 a 13/12).
+Os detalhes de cada semana (tópicos com níveis, recursos, passo a passo de cada sessão, entrega com critérios de pronto, dicas, autoteste, diário e check-in) estão no `README.md` de cada pasta `semana-XX`. A `semana-00` é a preparação (09 a 13/12).
 
 Arquivos de apoio:
 

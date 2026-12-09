@@ -26,18 +26,62 @@
 - **Extra:** *Designing Machine Learning Systems* (Chip Huyen), caps. 6 e 8.
 - **Extra:** Evidently AI, biblioteca e guias gratuitos sobre drift.
 
-## Roteiro dia a dia
+## Passo a passo diário
 
-| Dia | Sessão | O que fazer | Feito |
-| --- | --- | --- | --- |
-| Seg 22/02 | 19h–22h | Revisar a semana 10. Ler "Common pitfalls" do scikit-learn e as Rules of ML 1 a 10. | [ ] |
-| Ter 23/02 | 8h–11h30 | Made With ML (avaliação). **Caça ao vazamento** no Projeto 1: revisar split, pré-processamento e features. Se achar, corrigir e anotar a diferença na métrica. | [ ] |
-| Ter 23/02 | 19h–21h30 | Incerteza: intervalo de confiança por bootstrap da métrica do Projeto 1. Mesma revisão de split no Projeto 2 (imagens quase iguais em treino e teste?). | [ ] |
-| Qua 24/02 | 8h–11h30 | MLflow quickstart. Integrar ao Projeto 1: parâmetros, métricas, pipeline como artefato. Print da comparação de runs. | [ ] |
-| Qua 24/02 | 19h–21h30 | Seção "Avaliação" do Projeto 1: baseline, métrica com intervalo, análise de erros, limitações. | [ ] |
-| Qui 25/02 | 8h–11h30 | Seção "Avaliação" do Projeto 2 (métrica por classe, 10 erros, latência) e do Projeto 3 (20 perguntas, custo, falhas típicas). | [ ] |
-| Qui 25/02 | 19h–21h30 | Reprodutibilidade nos 3 projetos: sementes, versões fixadas, um `Makefile` ou script com `make train` e `make test`. Rules of ML 11 a 20. | [ ] |
-| Sex 26/02 | 8h–12h | Último dia de férias: conferir as 3 demos no ar. Autoteste e check-in. Planejar a semana 12 com as aulas. | [ ] |
+Cada sessão é uma lista para seguir de cima para baixo. Tipos de tarefa: `estudar` (ler ou assistir com anotações), `fazer` (exercício, pode consultar), `sozinho` (refazer sem consultar nada: é a prova de que aprendeu), `saber` (responder em voz alta, sem olhar) e `commit` (salvar no GitHub). Os minutos são uma estimativa: se estourar, siga a ordem de corte do `COMO-ESTUDAR.md`.
+
+### Seg 22/02 · 19h–22h · Armadilhas
+- [ ] `sozinho` 15 min · Autoteste da semana 10.
+- [ ] `estudar` 60 min · scikit-learn "Common pitfalls and recommended practices" (vazamento de dados, aleatoriedade).
+- [ ] `estudar` 60 min · *Rules of Machine Learning* (Google), regras 1 a 10.
+- [ ] `fazer` 30 min · Listar, para cada projeto, 2 lugares onde poderia haver vazamento.
+- [ ] `saber` 10 min · Dê dois exemplos de vazamento de dados.
+- [ ] `commit` · Diário.
+
+### Ter 23/02 · 8h–11h30 · Caça ao vazamento no Projeto 1
+- [ ] `estudar` 60 min · Made With ML, módulo de avaliação.
+- [ ] `fazer` 90 min · Projeto 1: revisar split, pré-processamento (tudo dentro do `Pipeline`?), features que usam informação do futuro ou do alvo. Se achar, corrigir e anotar a diferença na métrica.
+- [ ] `fazer` 40 min · O split certo para o problema: aleatório, estratificado, por tempo ou por grupo (`GroupKFold`)? Justificar no README.
+- [ ] `saber` 10 min · Por que split aleatório é errado em previsão de vendas?
+- [ ] `commit` · Projeto 1 enviado.
+
+### Ter 23/02 · 19h–21h30 · Incerteza
+- [ ] `fazer` 60 min · Intervalo de confiança por bootstrap da métrica de teste do Projeto 1 (1.000 reamostragens).
+- [ ] `fazer` 50 min · Projeto 2: procurar imagens quase iguais em treino e teste (mesma fonte, mesmo vídeo). Anotar o achado.
+- [ ] `fazer` 20 min · Anotar no README de cada um: métrica ± desvio entre folds e o intervalo.
+- [ ] `commit` · Diário.
+
+### Qua 24/02 · 8h–11h30 · MLflow
+- [ ] `fazer` 60 min · Quickstart de tracking do MLflow.
+- [ ] `fazer` 100 min · Integrar ao Projeto 1: `log_params`, `log_metric`, o pipeline como artefato. Rodar 5 experimentos e comparar na interface (`mlflow ui`).
+- [ ] `fazer` 20 min · Print da comparação de runs no README.
+- [ ] `saber` 10 min · Para que serve o model registry?
+- [ ] `commit` · Projeto 1 enviado.
+
+### Qua 24/02 · 19h–21h30 · Avaliação do Projeto 1
+- [ ] `fazer` 110 min · Seção "Evaluation" do Projeto 1: baseline, métrica com intervalo, análise dos 10 piores casos agrupados por tipo de erro, limitações.
+- [ ] `fazer` 20 min · Revisar como um recrutador: está claro em 1 minuto?
+- [ ] `commit` · Diário.
+
+### Qui 25/02 · 8h–11h30 · Avaliação dos Projetos 2 e 3
+- [ ] `fazer` 100 min · Projeto 2: seção "Evaluation" com métrica por classe, os 10 erros, latência e o achado de vazamento (se houve).
+- [ ] `fazer` 100 min · Projeto 3: seção "Evaluation" com as 20 perguntas, a concordância do juiz, custo, falhas típicas e prompt injection.
+- [ ] `saber` 10 min · Seu modelo deu F1 de 0,91. Como você prova que é confiável?
+- [ ] `commit` · Projetos enviados.
+
+### Qui 25/02 · 19h–21h30 · Reprodutibilidade
+- [ ] `fazer` 90 min · Nos 3 projetos: sementes fixas, versões fixadas no `requirements.txt`, e um `Makefile` (ou script) com `make train` e `make test`.
+- [ ] `estudar` 30 min · *Rules of ML* 11 a 20. Ler sobre data drift e concept drift (Evidently AI ou Chip Huyen cap. 8).
+- [ ] `saber` 10 min · Depois do deploy, como você percebe que o modelo começou a piorar?
+- [ ] `commit` · Diário.
+
+### Sex 26/02 · 8h–12h · Último dia de férias
+- [ ] `fazer` 40 min · Abrir as 3 demos e conferir que funcionam. Consertar o que quebrou.
+- [ ] `fazer` 30 min · Clonar cada projeto numa pasta nova e treinar com o comando do README. Funcionou de primeira?
+- [ ] `sozinho` 30 min · Autoteste sem consultar.
+- [ ] `fazer` 40 min · Retrospectiva, diário, check-in.
+- [ ] `fazer` 30 min · Montar a semana 12 em volta da grade das aulas: em que dias e horários cabem os 5 blocos?
+- [ ] `commit` · Markdown da semana enviado.
 
 ## Entrega da semana
 

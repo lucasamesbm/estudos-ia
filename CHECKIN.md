@@ -5,7 +5,7 @@
 ## Antes do check-in
 
 - [ ] Diário da semana preenchido, com o total de horas
-- [ ] Caixas do roteiro e dos tópicos marcadas
+- [ ] Tarefas do passo a passo e tópicos marcados
 - [ ] Autoteste respondido sem consultar
 - [ ] Retrospectiva escrita
 - [ ] Tudo commitado e enviado para o GitHub

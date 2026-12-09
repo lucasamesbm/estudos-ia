@@ -22,18 +22,62 @@
 - **Consultar:** exportação ONNX da Ultralytics e *Get started* do pytest.
 - **Extra:** *Full Stack Deep Learning*, aulas de deploy.
 
-## Roteiro dia a dia
+## Passo a passo diário
 
-| Dia | Sessão | O que fazer | Feito |
-| --- | --- | --- | --- |
-| Seg 01/02 | 19h–22h | Revisar a semana 7. Instalar o Docker. FastAPI tutorial: first steps, path e query params, request body. | [ ] |
-| Ter 02/02 | 8h–11h30 | FastAPI: Pydantic, "Request Files", `lifespan` para carregar o modelo. API "hello world" e depois uma API que serve o modelo do Projeto 1. | [ ] |
-| Ter 02/02 | 19h–21h30 | Projeto 2: reorganizar em `src/` (config, logging). Rota `/predict` com upload de imagem e `/health`. | [ ] |
-| Qua 03/02 | 8h–11h30 | Docker *Get started*. Dockerfile da API, build e run. Testar com curl e com `/docs`. | [ ] |
-| Qua 03/02 | 19h–21h30 | Exportar para ONNX e medir a latência em CPU (média e p95 de 100 chamadas), comparando PyTorch e ONNX. | [ ] |
-| Qui 04/02 | 8h–11h30 | pytest: 3 testes (pré-processamento, `/health`, `/predict` com imagem de exemplo) usando o `TestClient`. | [ ] |
-| Qui 04/02 | 19h–21h30 | Demo no Gradio + publicação no Hugging Face Spaces. | [ ] |
-| Sex 05/02 | 8h–12h | README com diagrama da arquitetura e a latência. Autoteste e check-in. | [ ] |
+Cada sessão é uma lista para seguir de cima para baixo. Tipos de tarefa: `estudar` (ler ou assistir com anotações), `fazer` (exercício, pode consultar), `sozinho` (refazer sem consultar nada: é a prova de que aprendeu), `saber` (responder em voz alta, sem olhar) e `commit` (salvar no GitHub). Os minutos são uma estimativa: se estourar, siga a ordem de corte do `COMO-ESTUDAR.md`.
+
+### Seg 01/02 · 19h–22h · FastAPI do zero
+- [ ] `sozinho` 15 min · Autoteste da semana 7.
+- [ ] `fazer` 30 min · Instalar o Docker e rodar `docker run hello-world`.
+- [ ] `estudar` 90 min · FastAPI *Tutorial — User Guide*: First Steps, Path Parameters, Query Parameters, Request Body. Digitar cada exemplo.
+- [ ] `fazer` 30 min · API "hello world" com `GET /health` e `POST /soma` (corpo com Pydantic). Testar em `/docs`.
+- [ ] `saber` 10 min · Diferença entre GET e POST. O que significam 200, 400, 422 e 500?
+- [ ] `commit` · Diário.
+
+### Ter 02/02 · 8h–11h30 · Servindo um modelo
+- [ ] `estudar` 50 min · FastAPI: Request Files (upload), Response Model, e o `lifespan` para carregar coisas na inicialização.
+- [ ] `fazer` 80 min · API que serve o pipeline do Projeto 1: `POST /predict` com as features em JSON, modelo carregado uma vez no `lifespan`.
+- [ ] `fazer` 50 min · Testar com `curl` e com `/docs`, incluindo uma entrada inválida (ver o 422).
+- [ ] `saber` 10 min · Por que não carregar o modelo dentro do `/predict`?
+- [ ] `commit` · Código enviado.
+
+### Ter 02/02 · 19h–21h30 · Projeto 2 em produção
+- [ ] `fazer` 40 min · Reorganizar o Projeto 2 em `src/` (config num arquivo, `logging` no lugar de `print`).
+- [ ] `fazer` 90 min · `POST /predict` recebendo uma imagem (UploadFile) e devolvendo as caixas ou a classe em JSON; `GET /health`.
+- [ ] `commit` · Projeto 2 enviado.
+
+### Qua 03/02 · 8h–11h30 · Docker
+- [ ] `estudar` 70 min · Docker *Get started*: imagem, container, Dockerfile, build, run, portas.
+- [ ] `fazer` 80 min · Dockerfile da API do Projeto 2 com `python:3.12-slim`, PyTorch CPU (ou só onnxruntime) e `.dockerignore`.
+- [ ] `fazer` 40 min · `docker build` e `docker run -p 8000:8000`. Testar `/docs`. Anotar o tamanho da imagem.
+- [ ] `saber` 10 min · Diferença entre imagem e container.
+- [ ] `commit` · Dockerfile enviado.
+
+### Qua 03/02 · 19h–21h30 · ONNX e latência
+- [ ] `fazer` 50 min · Exportar o modelo para ONNX (doc da Ultralytics ou `torch.onnx.export`).
+- [ ] `fazer` 70 min · Script que mede 100 previsões em CPU com PyTorch e com onnxruntime: média e p95 em ms.
+- [ ] `fazer` 20 min · Tabela de latência no README.
+- [ ] `commit` · Diário.
+
+### Qui 04/02 · 8h–11h30 · Testes
+- [ ] `estudar` 40 min · pytest *Get started* e o `TestClient` do FastAPI.
+- [ ] `fazer` 100 min · 3 testes: pré-processamento (shape e normalização), `GET /health` e `POST /predict` com uma imagem de exemplo.
+- [ ] `fazer` 40 min · Configurar Ruff (e, se quiser, pre-commit). Corrigir o que ele apontar.
+- [ ] `saber` 10 min · O que o Pydantic valida e o que acontece quando falha?
+- [ ] `commit` · Testes enviados.
+
+### Qui 04/02 · 19h–21h30 · Demo no Spaces
+- [ ] `estudar` 30 min · Quickstart do Gradio e guia do Hugging Face Spaces.
+- [ ] `fazer` 90 min · `app.py` em Gradio: sobe imagem → mostra a previsão desenhada. Publicar no Spaces (pesos baixados do Hub).
+- [ ] `fazer` 10 min · Mandar o link para alguém testar.
+- [ ] `commit` · Diário.
+
+### Sex 05/02 · 8h–12h · README e Carnaval
+- [ ] `fazer` 90 min · README do Projeto 2: GIF da demo no topo, diagrama da arquitetura (cliente → API → modelo), latência, testes, como rodar com Docker em um comando.
+- [ ] `sozinho` 30 min · Autoteste sem consultar.
+- [ ] `fazer` 30 min · Decidir o Carnaval: opção A ou B da semana 9.
+- [ ] `fazer` 30 min · Retrospectiva, diário, check-in.
+- [ ] `commit` · Markdown da semana enviado.
 
 ## Entrega da semana
 

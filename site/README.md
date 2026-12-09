@@ -14,6 +14,25 @@ Depois abra `_site/index.html` no navegador.
 
 A cada push na `main`, o GitHub Actions (`.github/workflows/site.yml`) gera o site e publica no GitHub Pages. Configuração única no GitHub: **Settings → Pages → Source: GitHub Actions**.
 
+## Comandos
+
+Aperte `/` em qualquer página para abrir a barra de comandos:
+
+| Comando | O que faz |
+| --- | --- |
+| `/hoje` | Painel do dia |
+| `/semana 3` (ou só `3`) | Abre a semana |
+| `/proxima` | Vai para a próxima sessão |
+| `/foco`, `/pausa`, `/parar` | Cronômetro de 50/10 min |
+| `/checkin` | Copia o check-in da semana |
+| `/md` | Copia o Markdown preenchido da semana |
+| `/backup` | Copia o backup do progresso |
+| `/projetos`, `/vagas`, `/recursos`... | Abre um guia |
+
+## Passo a passo
+
+Cada semana tem a seção `## Passo a passo diário`, com uma sessão por `###` (`### Ter 15/12 · 8h–11h30 · Tema`) e tarefas no formato `- [ ] \`tipo\` 40 min · texto`. O site lê esse formato: os tipos (`estudar`, `fazer`, `sozinho`, `saber`, `commit`) viram etiquetas coloridas e os minutos somam o tempo da sessão. Para mudar uma sessão, edite o Markdown.
+
 ## Como o progresso funciona
 
 - Checkboxes, respostas do autoteste, diário, link da entrega e retrospectiva ficam salvos no navegador (localStorage).

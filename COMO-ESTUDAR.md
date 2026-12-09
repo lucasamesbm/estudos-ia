@@ -24,11 +24,21 @@ Nível 1 não precisa de mais que isso. Não gaste tempo de nível 3 num tópico
 
 Nos recursos: **Ver** é curso ou vídeo para assistir com anotações, **Fazer** são exercícios obrigatórios e **Extra** é para quando sobrar tempo.
 
+## Tipos de tarefa do passo a passo
+
+| Tipo | O que significa | Como saber que terminou |
+| --- | --- | --- |
+| `estudar` | Ler ou assistir, com anotações e digitando os exemplos | Consegue resumir em 3 linhas |
+| `fazer` | Exercício ou parte do projeto; pode consultar | O código roda e está no GitHub |
+| `sozinho` | Refazer sem consultar nada | Funcionou sem abrir material. Se travou, anote onde e volte ao `estudar` |
+| `saber` | Responder em voz alta, sem olhar | A resposta sai em até 1 minuto, com um exemplo |
+| `commit` | Salvar no GitHub e preencher o diário | O commit aparece no GitHub |
+
 ## A semana
 
 | Dia | Horário | Para quê |
 | --- | --- | --- |
-| Segunda | 19h–22h | Revisar a semana anterior (refazer o autoteste) e ler o roteiro da atual |
+| Segunda | 19h–22h | Revisar a semana anterior (refazer o autoteste) e ler o passo a passo da atual |
 | Terça a quinta | 8h–11h30 | Conteúdo novo (Ver) e matemática: a cabeça está descansada |
 | Terça a quinta | 19h–21h30 | Exercícios (Fazer) e projeto: depois do estágio, foco em prática |
 | Sexta | 8h–12h | Entrega, README, autoteste, retrospectiva e check-in |
@@ -37,7 +47,7 @@ Nos recursos: **Ver** é curso ou vídeo para assistir com anotações, **Fazer*
 ## Ritual de cada sessão
 
 **Ao começar (2 min)**
-1. Abrir o README da semana e ler a linha do dia no roteiro.
+1. Abrir a sessão do dia no passo a passo da semana (no site: página Hoje). Ler a lista inteira antes de começar.
 2. Fechar redes sociais e deixar o celular em outro cômodo.
 
 **Durante**
@@ -45,7 +55,7 @@ Nos recursos: **Ver** é curso ou vídeo para assistir com anotações, **Fazer*
 - Travou? Use a **regra dos 30 minutos** (abaixo).
 
 **Ao terminar (5 min)**
-1. Marcar o "Feito" do roteiro.
+1. Marcar as tarefas feitas. O que não deu tempo: anotar no diário.
 2. Preencher a linha do diário: horas, o que fez, onde travou.
 3. `git add`, `git commit`, `git push`.
 

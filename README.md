@@ -4,7 +4,7 @@ Diário público de 12 semanas de estudo em Inteligência Artificial: da base (N
 
 **Objetivo:** vaga júnior remota de AI Engineer aplicado (visão computacional e LLMs) a partir de julho de 2027.
 
-Cada pasta `semana-XX` tem os tópicos, os recursos, um roteiro dia a dia, a entrega, o autoteste, o diário de horas e o check-in.
+Cada pasta `semana-XX` tem os tópicos, os recursos, o passo a passo de cada sessão (com tarefas e tempo), a entrega, o autoteste, o diário de horas e o check-in.
 
 ## Site
 
@@ -12,8 +12,8 @@ Tudo isto também existe como site interativo, gerado a partir destes arquivos: 
 
 ## Como usar este repositório
 
-1. **Ao começar uma sessão:** abra o README da semana e siga a linha do dia no roteiro.
-2. **Ao terminar:** marque o roteiro, preencha o diário e faça o commit.
+1. **Ao começar uma sessão:** abra a sessão do dia no passo a passo da semana e siga a lista de cima para baixo.
+2. **Ao terminar:** marque as tarefas, preencha o diário e faça o commit.
 3. **Na sexta:** entrega, autoteste, retrospectiva e check-in (`CHECKIN.md`).
 
 | Arquivo | O que tem |

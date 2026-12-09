@@ -24,18 +24,61 @@
 - **Extra:** Andrew Ng, curso 2, semanas 1 a 3, ou Karpathy vídeo 2 (makemore).
 - **Extra:** *TensorFlow Playground* (playground.tensorflow.org), para ver uma rede aprendendo ao vivo.
 
-## Roteiro dia a dia
+## Passo a passo diário
 
-| Dia | Sessão | O que fazer | Feito |
-| --- | --- | --- | --- |
-| Seg 18/01 | 19h–22h | Revisar a semana 5. 3Blue1Brown Neural Networks caps. 1 a 4. Responder no papel o autoteste 3 (grafo de a*b + c). | [ ] |
-| Ter 19/01 | 8h–11h30 | Karpathy micrograd, primeira metade: classe `Value`, grafo e backward manual. Digitando junto. | [ ] |
-| Ter 19/01 | 19h–21h30 | Karpathy micrograd, segunda metade: backward automático, neurônio, MLP e loop de treino. | [ ] |
-| Qua 20/01 | 8h–11h30 | **Reescrever o micrograd do zero sem o vídeo.** Onde travar, anote e só depois consulte. Conferir os gradientes contra o PyTorch. | [ ] |
-| Qua 20/01 | 19h–21h30 | PyTorch "Learn the Basics" + learnpytorch.io 00 (tensores). | [ ] |
-| Qui 21/01 | 8h–11h30 | learnpytorch.io 01 e 02 (workflow e classificação). Escrever o loop de treino 2 vezes de memória. | [ ] |
-| Qui 21/01 | 19h–21h30 | MLP no Fashion-MNIST: curvas de treino e validação. Começar a tabela de experimentos (learning rate, camadas, dropout). | [ ] |
-| Sex 22/01 | 8h–12h | Terminar os experimentos (pelo menos 6 linhas na tabela). README. Autoteste e check-in. | [ ] |
+Cada sessão é uma lista para seguir de cima para baixo. Tipos de tarefa: `estudar` (ler ou assistir com anotações), `fazer` (exercício, pode consultar), `sozinho` (refazer sem consultar nada: é a prova de que aprendeu), `saber` (responder em voz alta, sem olhar) e `commit` (salvar no GitHub). Os minutos são uma estimativa: se estourar, siga a ordem de corte do `COMO-ESTUDAR.md`.
+
+### Seg 18/01 · 19h–22h · Intuição de redes neurais
+- [ ] `sozinho` 15 min · Autoteste da semana 5.
+- [ ] `estudar` 70 min · 3Blue1Brown *Neural Networks*, caps. 1 a 4 (o que é uma rede, gradiente descendente, backprop intuitivo e com cálculo).
+- [ ] `fazer` 40 min · No papel: desenhar o grafo de `y = a*b + c` com a=2, b=-3, c=10 e calcular ∂y/∂a, ∂y/∂b, ∂y/∂c.
+- [ ] `fazer` 30 min · Brincar no *TensorFlow Playground*: resolver o dataset em espiral mudando camadas e ativação.
+- [ ] `saber` 10 min · Por que, sem ativação, uma rede de várias camadas vira uma regressão linear?
+- [ ] `commit` · Diário.
+
+### Ter 19/01 · 8h–11h30 · micrograd, primeira metade
+- [ ] `estudar` 30 min · Antes do vídeo: rever a regra da cadeia (semana 3).
+- [ ] `fazer` 150 min · Karpathy, *Zero to Hero* vídeo 1, até o backward automático da classe `Value`. Digitar junto, pausando a cada trecho. Anotar cada "aha".
+- [ ] `saber` 10 min · O que é o `_backward` de uma soma? E de uma multiplicação?
+- [ ] `commit` · Notebook enviado.
+
+### Ter 19/01 · 19h–21h30 · micrograd, segunda metade
+- [ ] `fazer` 100 min · Resto do vídeo: `tanh`, ordenação topológica, `Neuron`, `Layer`, `MLP` e o loop de treino.
+- [ ] `fazer` 30 min · Treinar o MLP do micrograd num dataset pequeno e plotar a loss.
+- [ ] `commit` · Diário.
+
+### Qua 20/01 · 8h–11h30 · Reescrever o micrograd sozinho
+- [ ] `sozinho` 120 min · Num arquivo novo `micrograd/engine.py`, reescrever `Value` com `+`, `*`, `tanh` e `backward()` **sem o vídeo**. Onde travar, anotar e só então consultar.
+- [ ] `fazer` 40 min · Teste com pytest: os gradientes do seu `Value` batem com os do PyTorch (`requires_grad=True`) numa expressão.
+- [ ] `fazer` 40 min · Reescrever `Neuron`/`Layer`/`MLP` em `micrograd/nn.py`.
+- [ ] `commit` · micrograd enviado.
+
+### Qua 20/01 · 19h–21h30 · PyTorch básico
+- [ ] `fazer` 80 min · Tutorial oficial "Learn the Basics": tensores, datasets e dataloaders, transforms, construir o modelo.
+- [ ] `fazer` 50 min · learnpytorch.io 00 (fundamentos de tensores), digitando os exemplos.
+- [ ] `saber` 10 min · O que `requires_grad` faz? O que é `.to(device)`?
+- [ ] `commit` · Diário.
+
+### Qui 21/01 · 8h–11h30 · Loop de treino
+- [ ] `fazer` 60 min · "Learn the Basics": autograd, otimização (loop de treino e de teste), salvar e carregar.
+- [ ] `fazer` 70 min · learnpytorch.io 01 (workflow) e 02 (classificação).
+- [ ] `sozinho` 40 min · Escrever o loop de treino de memória, duas vezes: `model.train()`, `zero_grad`, forward, loss, `backward`, `step`; validação com `model.eval()` e `torch.no_grad()`.
+- [ ] `estudar` 20 min · Post "A Recipe for Training Neural Networks" (Karpathy), primeira metade.
+- [ ] `saber` 10 min · O que acontece se esquecer `zero_grad()`?
+- [ ] `commit` · Notebook enviado.
+
+### Qui 21/01 · 19h–21h30 · Fashion-MNIST
+- [ ] `fazer` 70 min · MLP no Fashion-MNIST (sementes fixas): curvas de loss de treino e validação, acurácia na validação.
+- [ ] `fazer` 30 min · Overfit de propósito com 1 batch: a loss chega perto de zero?
+- [ ] `fazer` 30 min · Começar a tabela de experimentos: learning rate, nº de camadas, dropout, acurácia.
+- [ ] `commit` · Diário.
+
+### Sex 22/01 · 8h–12h · Experimentos e fechamento
+- [ ] `fazer` 90 min · Completar pelo menos 6 experimentos (inclua Adam vs SGD, dropout, weight decay, early stopping).
+- [ ] `fazer` 40 min · README: micrograd + Fashion-MNIST, tabela de experimentos e uma conclusão sobre o que mais ajudou.
+- [ ] `sozinho` 30 min · Autoteste sem consultar.
+- [ ] `fazer` 40 min · Retrospectiva, diário, check-in.
+- [ ] `commit` · Markdown da semana enviado.
 
 ## Entrega da semana
 

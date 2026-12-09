@@ -26,20 +26,66 @@
 - **Consultar:** documentação do XGBoost, do LightGBM e do SHAP.
 - **Extra:** competição iniciante do Kaggle (Titanic, Spaceship Titanic ou House Prices).
 
-## Roteiro dia a dia
+## Passo a passo diário
 
-| Dia | Sessão | O que fazer | Feito |
-| --- | --- | --- | --- |
-| Seg 11/01 | 19h–22h | Revisar a semana 4. StatQuest árvores e Random Forest. Andrew Ng curso 2 semana 4 em 1,5x. | [ ] |
-| Ter 12/01 | 8h–11h30 | Géron caps. 6 e 7. Kaggle Learn Intermediate ML, lições 1 a 4 (nulos, categóricas, pipelines). | [ ] |
-| Ter 12/01 | 19h–21h30 | Projeto 1: montar o `Pipeline` + `ColumnTransformer` e mover o código do notebook para `src/` (`data.py`, `features.py`, `train.py`). | [ ] |
-| Qua 13/01 | 8h–11h30 | StatQuest Gradient Boost + Kaggle Learn Intermediate ML, lições 5 a 7 (validação cruzada, XGBoost, vazamento). | [ ] |
-| Qua 13/01 | 19h–21h30 | Projeto 1: Random Forest e XGBoost/LightGBM no pipeline. Tabela comparando com o baseline e os modelos da semana 4. | [ ] |
-| Qui 14/01 | 8h–11h30 | Tuning com RandomizedSearchCV (ou Optuna). Importância de features + SHAP. Leitura rápida de PCA e K-means. | [ ] |
-| Qui 14/01 | 19h–21h30 | Projeto 1: avaliar **uma vez** no teste. Demo no Streamlit (formulário → previsão). Publicar no Streamlit Community Cloud. | [ ] |
-| Sex 15/01 | 8h–12h | README do Projeto 1 completo (modelo em `PROJETOS.md`). Autoteste e check-in. | [ ] |
+Cada sessão é uma lista para seguir de cima para baixo. Tipos de tarefa: `estudar` (ler ou assistir com anotações), `fazer` (exercício, pode consultar), `sozinho` (refazer sem consultar nada: é a prova de que aprendeu), `saber` (responder em voz alta, sem olhar) e `commit` (salvar no GitHub). Os minutos são uma estimativa: se estourar, siga a ordem de corte do `COMO-ESTUDAR.md`.
 
-Kaggle (3 submissões) e Kaggle Learn Feature Engineering: noites livres, fim de semana ou semana 12.
+### Seg 11/01 · 19h–22h · Árvores e Random Forest
+- [ ] `sozinho` 15 min · Autoteste da semana 4.
+- [ ] `estudar` 60 min · StatQuest: *Decision Trees* (classificação), *Random Forests* parte 1.
+- [ ] `estudar` 60 min · Andrew Ng, curso 2, semana 4 em 1,5x: árvores, entropia, ganho de informação, ensembles.
+- [ ] `fazer` 30 min · Calcular no papel a impureza de Gini de um nó com 6 "sim" e 4 "não".
+- [ ] `saber` 10 min · Por que a Random Forest erra menos que uma única árvore?
+- [ ] `commit` · Diário.
+
+### Ter 12/01 · 8h–11h30 · Ensembles e pipelines
+- [ ] `estudar` 70 min · Géron caps. 6 e 7: árvores, bagging, Random Forest, boosting.
+- [ ] `fazer` 90 min · Kaggle Learn Intermediate ML, lições 1 a 4: nulos, variáveis categóricas, pipelines, validação cruzada.
+- [ ] `fazer` 40 min · Reescrever um exemplo com `ColumnTransformer`: numéricas (imputer + scaler) e categóricas (imputer + one-hot) num `Pipeline` só.
+- [ ] `saber` 10 min · Por que dar `fit` no scaler só no treino? Como o `Pipeline` evita isso?
+- [ ] `commit` · Notebook enviado.
+
+### Ter 12/01 · 19h–21h30 · Projeto 1 em módulos
+- [ ] `fazer` 30 min · Criar `src/data.py` (ler e separar), `src/features.py` (o `ColumnTransformer`) e `src/train.py`.
+- [ ] `fazer` 90 min · Mover o código do notebook para esses módulos. Rodar `python -m src.train` do terminal até funcionar.
+- [ ] `fazer` 20 min · Salvar resultados num `results.csv` (data, modelo, parâmetros, métrica).
+- [ ] `commit` · Projeto 1 enviado.
+
+### Qua 13/01 · 8h–11h30 · Gradient boosting
+- [ ] `estudar` 60 min · StatQuest: *Gradient Boost* partes 1 e 2 (regressão e classificação).
+- [ ] `fazer` 60 min · Kaggle Learn Intermediate ML, lições 5 a 7: XGBoost e vazamento de dados.
+- [ ] `estudar` 30 min · Documentação do LightGBM ou XGBoost: parâmetros principais (`n_estimators`, `learning_rate`, `max_depth`/`num_leaves`).
+- [ ] `fazer` 50 min · Comparar árvore, Random Forest e LightGBM num dataset do Kaggle Learn.
+- [ ] `saber` 10 min · Diferença entre bagging e boosting.
+- [ ] `commit` · Notebook enviado.
+
+### Qua 13/01 · 19h–21h30 · Projeto 1: Random Forest e boosting
+- [ ] `fazer` 90 min · Adicionar Random Forest e XGBoost/LightGBM ao pipeline do Projeto 1 com validação cruzada.
+- [ ] `fazer` 30 min · Atualizar a tabela: baseline, modelos da semana 4, Random Forest, boosting.
+- [ ] `fazer` 20 min · Uma feature nova (de data, razão entre colunas ou agrupamento) e o efeito dela na métrica.
+- [ ] `commit` · Diário e Projeto 1.
+
+### Qui 14/01 · 8h–11h30 · Tuning e interpretação
+- [ ] `fazer` 60 min · `RandomizedSearchCV` no melhor modelo (ou Optuna, se quiser ir além). Anotar o ganho real em relação ao padrão.
+- [ ] `estudar` 30 min · Documentação do SHAP: *An introduction to explainable AI with Shapley values* (até o primeiro exemplo com árvore).
+- [ ] `fazer` 50 min · Importância de features (do modelo e por permutação) + `shap.summary_plot` e um gráfico de explicação de uma previsão.
+- [ ] `estudar` 40 min · Géron: PCA e K-means, só as ideias. Rodar um exemplo de cada.
+- [ ] `saber` 10 min · Como explicar a um gerente por que o modelo negou um crédito?
+- [ ] `commit` · Projeto 1 enviado.
+
+### Qui 14/01 · 19h–21h30 · Teste final e demo
+- [ ] `fazer` 20 min · Treinar o melhor pipeline com todo o treino e avaliar **uma vez** no teste. Anotar no README.
+- [ ] `fazer` 20 min · Salvar o pipeline inteiro com `joblib.dump`.
+- [ ] `fazer` 70 min · `app.py` no Streamlit: formulário com as features principais → previsão.
+- [ ] `fazer` 30 min · Publicar no Streamlit Community Cloud e testar o link em outro aparelho.
+- [ ] `commit` · Projeto 1 com demo.
+
+### Sex 15/01 · 8h–12h · README do Projeto 1 e fechamento
+- [ ] `fazer` 90 min · README completo (modelo em `PROJETOS.md`): problema, dados, abordagem, tabela de resultados, importância de features, limitações, como rodar, link e GIF da demo.
+- [ ] `sozinho` 30 min · Autoteste sem consultar.
+- [ ] `fazer` 30 min · Retrospectiva, diário, check-in.
+- [ ] `fazer` 60 min · Se sobrar: primeira submissão numa competição iniciante do Kaggle (Extra).
+- [ ] `commit` · Projeto 1 pronto e markdown da semana enviado.
 
 ## Entrega da semana
 

@@ -22,18 +22,65 @@
 - **Ver:** StatQuest: regressão logística, matriz de confusão, ROC e AUC, viés e variância.
 - **Consultar:** guia do usuário do scikit-learn, seções *Supervised learning* e *Model evaluation*.
 
-## Roteiro dia a dia
+## Passo a passo diário
 
-| Dia | Sessão | O que fazer | Feito |
-| --- | --- | --- | --- |
-| Seg 04/01 | 19h–22h | Revisar as semanas 2 e 3 (autotestes). Andrew Ng curso 1, semana 1 em 1,5x. Ler este roteiro e o `PROJETOS.md`. | [ ] |
-| Ter 05/01 | 8h–11h30 | Géron cap. 2, primeira metade (obter dados, explorar, preparar), digitando o código. | [ ] |
-| Ter 05/01 | 19h–21h30 | Géron cap. 2, segunda metade (treinar, validação cruzada, ajuste fino, avaliar no teste). | [ ] |
-| Qua 06/01 | 8h–11h30 | Géron cap. 3 (classificação, métricas, matriz de confusão, ROC). StatQuest de ROC e AUC. | [ ] |
-| Qua 06/01 | 19h–21h30 | Regressão logística do zero, reaproveitando o gradiente descendente da semana 3. Comparar com o scikit-learn. **Escolher o dataset do Projeto 1.** | [ ] |
-| Qui 07/01 | 8h–11h30 | Géron cap. 4 (regularização, curvas de aprendizado) + Andrew Ng semana 3 (overfitting). StatQuest viés e variância. | [ ] |
-| Qui 07/01 | 19h–21h30 | Projeto 1: criar o repositório, baixar os dados, EDA rápida, definir a métrica e o baseline. | [ ] |
-| Sex 08/01 | 8h–12h | Projeto 1: baseline + 2 modelos com validação cruzada, numa tabela. README inicial. Autoteste e check-in. | [ ] |
+Cada sessão é uma lista para seguir de cima para baixo. Tipos de tarefa: `estudar` (ler ou assistir com anotações), `fazer` (exercício, pode consultar), `sozinho` (refazer sem consultar nada: é a prova de que aprendeu), `saber` (responder em voz alta, sem olhar) e `commit` (salvar no GitHub). Os minutos são uma estimativa: se estourar, siga a ordem de corte do `COMO-ESTUDAR.md`.
+
+### Seg 04/01 · 19h–22h · Revisão e panorama de ML
+- [ ] `sozinho` 20 min · Autotestes das semanas 2 e 3, sem olhar.
+- [ ] `estudar` 90 min · Andrew Ng, curso 1, semana 1 em 1,5x: o que é ML, supervisionado vs não supervisionado, regressão linear, custo, gradiente descendente (você já fez à mão!).
+- [ ] `fazer` 30 min · Ler o `PROJETOS.md` e listar 3 datasets candidatos ao Projeto 1.
+- [ ] `saber` 10 min · Dê um exemplo real de regressão, de classificação e de aprendizado não supervisionado.
+- [ ] `commit` · Diário da segunda.
+
+### Ter 05/01 · 8h–11h30 · Géron cap. 2, parte 1
+- [ ] `estudar` 30 min · Géron cap. 2: enquadrar o problema e escolher a métrica.
+- [ ] `fazer` 90 min · Digitar o código: baixar o dataset de imóveis da Califórnia, explorar, criar o conjunto de teste (com e sem estratificação), visualizar dados geográficos, correlações.
+- [ ] `fazer` 60 min · Preparação: tratar nulos com `SimpleImputer`, `OneHotEncoder`, escala, e o primeiro `Pipeline`.
+- [ ] `saber` 10 min · Por que separar o teste logo no começo? O que o `stratify` garante?
+- [ ] `commit` · Notebook enviado.
+
+### Ter 05/01 · 19h–21h30 · Géron cap. 2, parte 2
+- [ ] `fazer` 90 min · Treinar regressão linear, árvore e Random Forest; validação cruzada com `cross_val_score`; ajuste fino com `GridSearchCV`; avaliar uma única vez no teste.
+- [ ] `fazer` 30 min · Montar uma tabela: modelo, RMSE médio, desvio entre os folds.
+- [ ] `saber` 10 min · Por que um único split pode mentir? O que o desvio entre os folds diz?
+- [ ] `commit` · Diário da terça.
+
+### Qua 06/01 · 8h–11h30 · Classificação e métricas
+- [ ] `estudar` 90 min · Géron cap. 3 (MNIST): matriz de confusão, precisão, recall, F1, trade-off precisão/recall, curva ROC.
+- [ ] `estudar` 30 min · StatQuest: matriz de confusão, sensibilidade e especificidade, ROC e AUC.
+- [ ] `fazer` 60 min · Calcular precisão, recall e F1 **à mão** a partir de uma matriz de confusão do notebook, e conferir com o scikit-learn.
+- [ ] `saber` 10 min · Por que acurácia engana com classes desbalanceadas? Em fraude, precisão ou recall?
+- [ ] `commit` · Notebook enviado.
+
+### Qua 06/01 · 19h–21h30 · Regressão logística do zero e o dataset do Projeto 1
+- [ ] `fazer` 70 min · Regressão logística do zero: sigmoide, log-loss, gradiente (reaproveitando a semana 3). Testar num dataset simples e comparar com `LogisticRegression`.
+- [ ] `fazer` 40 min · **Decidir o dataset do Projeto 1** entre os 3 candidatos. Escrever num rascunho: problema em uma frase, coluna-alvo, métrica e por quê.
+- [ ] `saber` 10 min · O que a sigmoide faz? Por que não usar MSE na classificação?
+- [ ] `commit` · Diário da quarta.
+
+### Qui 07/01 · 8h–11h30 · Overfitting, regularização e KNN
+- [ ] `estudar` 60 min · Géron cap. 4: curvas de aprendizado, Ridge (L2), Lasso (L1), early stopping.
+- [ ] `estudar` 40 min · Andrew Ng, curso 1, semana 3: overfitting e regularização. StatQuest: viés e variância.
+- [ ] `fazer` 50 min · KNN com e sem `StandardScaler` no mesmo dataset; comparar a acurácia e explicar a diferença.
+- [ ] `fazer` 30 min · Plotar uma curva de aprendizado e dizer se o modelo tem viés ou variância alta.
+- [ ] `saber` 10 min · 99% no treino e 70% na validação: o que está acontecendo e o que fazer?
+- [ ] `commit` · Notebook enviado.
+
+### Qui 07/01 · 19h–21h30 · Projeto 1 começa
+- [ ] `fazer` 20 min · Criar o repositório do Projeto 1 (`README`, `.gitignore`, `requirements.txt`, `notebooks/`, `src/`).
+- [ ] `fazer` 30 min · Baixar os dados, ler, tratar o encoding/separador e salvar uma amostra se for grande.
+- [ ] `fazer` 40 min · Separar o teste (semente fixa, `stratify` se for classificação) e salvar os índices. Não olhar mais para ele.
+- [ ] `fazer` 50 min · EDA rápida no treino: distribuição do alvo, nulos, 3 gráficos principais.
+- [ ] `commit` · Primeiro commit do Projeto 1.
+
+### Sex 08/01 · 8h–12h · Baseline e dois modelos
+- [ ] `fazer` 30 min · Baseline com `DummyClassifier` ou `DummyRegressor`.
+- [ ] `fazer` 90 min · Dois modelos (por exemplo, regressão linear/logística e KNN ou árvore) num `Pipeline`, avaliados com validação cruzada de 5 folds.
+- [ ] `fazer` 30 min · Tabela no README: modelo, métrica média ± desvio. README com problema, métrica e por quê.
+- [ ] `sozinho` 30 min · Autoteste sem consultar.
+- [ ] `fazer` 40 min · Retrospectiva, diário e check-in.
+- [ ] `commit` · Projeto 1 e markdown da semana enviados.
 
 ## Entrega da semana
 

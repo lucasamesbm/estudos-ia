@@ -22,17 +22,36 @@
 - **Consultar:** READMEs de projetos populares no GitHub como modelo.
 - **Fazer:** 10 anúncios reais de vagas júnior de IA (veja `VAGAS.md`).
 
-## Roteiro em blocos
+## Passo a passo diário
 
-| Bloco | ~2 h | O que fazer | Feito |
-| --- | --- | --- | --- |
-| 1 | | Ler 10 vagas reais e montar a lista de palavras-chave em `VAGAS.md`. Conferir as 3 demos. | [ ] |
-| 2 | | READMEs dos 3 projetos em inglês, com demo no topo. Teste do "1 minuto" com alguém de fora da área. | [ ] |
-| 3 | | Currículo de uma página (modelo em `VAGAS.md`) e PDF exportado. Perfil do GitHub com README e 3 projetos fixados. | [ ] |
-| 4 | | LinkedIn: título, Sobre, projetos. Primeiro post (sobre o projeto de que mais gosta). | [ ] |
-| 5 | | Gravar o pitch de cada projeto (celular basta), assistir e regravar o pior. Refazer os autotestes 1 a 11 e marcar os que errou. | [ ] |
+Cada sessão é uma lista para seguir de cima para baixo. Tipos de tarefa: `estudar` (ler ou assistir com anotações), `fazer` (exercício, pode consultar), `sozinho` (refazer sem consultar nada: é a prova de que aprendeu), `saber` (responder em voz alta, sem olhar) e `commit` (salvar no GitHub). Os minutos são uma estimativa: se estourar, siga a ordem de corte do `COMO-ESTUDAR.md`.
 
-Depois: simulação de entrevista com o Claude, com perguntas técnicas sobre os seus projetos.
+### Bloco 1 · ~2 h · Vagas e palavras-chave
+- [ ] `fazer` 60 min · Ler 10 vagas reais (ver `VAGAS.md`): 5 do Brasil e 5 remotas internacionais. Copiar os requisitos para a tabela de palavras-chave.
+- [ ] `fazer` 20 min · Marcar o que você já tem e o que falta. O que falta vira candidato ao 4º projeto.
+- [ ] `fazer` 30 min · Abrir as 3 demos e conferir que estão no ar.
+- [ ] `commit` · `VAGAS.md` atualizado.
+
+### Bloco 2 · ~2 h · READMEs em inglês
+- [ ] `fazer` 90 min · Os 3 READMEs em inglês, com demo (GIF ou link) no topo e resumo em português no fim.
+- [ ] `fazer` 20 min · Teste do 1 minuto: alguém de fora da área abre cada repositório. Entendeu o que faz? Se não, reescrever o topo.
+- [ ] `commit` · Projetos enviados.
+
+### Bloco 3 · ~2 h · Currículo e GitHub
+- [ ] `fazer` 70 min · Currículo de uma página (estrutura em `VAGAS.md`), em português e em inglês, com números no estágio e em cada projeto. Exportar em PDF.
+- [ ] `fazer` 40 min · README de perfil no GitHub, 3 projetos fixados, repositórios de teste arquivados.
+- [ ] `commit` · README de perfil enviado.
+
+### Bloco 4 · ~2 h · LinkedIn
+- [ ] `fazer` 60 min · Título, Sobre (a mesma história do currículo) e seção de projetos com os links.
+- [ ] `fazer` 50 min · Primeiro post: o projeto de que você mais gosta, com GIF, o problema e o que aprendeu.
+- [ ] `commit` · Diário.
+
+### Bloco 5 · ~2 h · Pitch e revisão
+- [ ] `fazer` 60 min · Gravar o pitch de 2 minutos de cada projeto (problema → decisão → resultado → o que faria diferente). Assistir e regravar o pior.
+- [ ] `sozinho` 50 min · Refazer os autotestes das semanas 1 a 11, sem consultar. Os errados viram cartões no Anki.
+- [ ] `fazer` 10 min · Marcar a simulação de entrevista com o Claude.
+- [ ] `commit` · Markdown da semana enviado. Fim da Fase 1.
 
 ## Entrega da semana
 
