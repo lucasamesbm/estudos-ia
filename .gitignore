@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.env
+
+# Dados e modelos grandes (não vão para o Git)
+data/
+*.csv
+*.parquet
+*.pt
+*.pth
+*.onnx
+mlruns/
+
+# Sistema
+.DS_Store
+Thumbs.db
